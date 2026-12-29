@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     lms_llm_api_key: SecretStr = SecretStr("")
     jev_base_url: str = "https://llm.python-labs.ru/v1/"
     jev_timeout_seconds: float = Field(default=120, gt=0, le=300)
-    antifraud_threshold: float = Field(default=0.85, gt=0, le=1)
+    antifraud_threshold: float = Field(default=0.8, gt=0, le=1)
 
     def async_database_url(self) -> str:
         for scheme in ("postgres://", "postgresql://"):

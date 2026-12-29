@@ -32,7 +32,7 @@ def test_invalid_signals_are_rejected(value):
 
 def test_threshold_is_inclusive():
     scores = {c: 0.1 for c in Category}
-    scores[Category.FRAUD] = 0.85
+    scores[Category.FRAUD] = 0.8
     assert Policy().decide(Signals(scores, "test", {})).blocked
 
 

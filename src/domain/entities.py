@@ -78,8 +78,8 @@ class Decision:
 
 @dataclass(frozen=True)
 class Policy:
-    threshold: float = 0.85
-    prompt_version: str = "jev-questions-v1"
+    threshold: float = 0.8
+    prompt_version: str = "jev-questions-v2"
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.threshold) or not 0 < self.threshold <= 1:

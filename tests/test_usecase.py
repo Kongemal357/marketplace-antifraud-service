@@ -89,7 +89,7 @@ async def test_new_policy_rechecks_same_content(snapshot, now):
     uow = MemoryUow()
     classifier = FakeClassifier()
     await CheckAd(uow, classifier, Policy(), lambda: now).execute(snapshot)
-    await CheckAd(uow, classifier, Policy(0.8), lambda: now).execute(snapshot)
+    await CheckAd(uow, classifier, Policy(0.7), lambda: now).execute(snapshot)
     assert classifier.calls == 2
 
 
