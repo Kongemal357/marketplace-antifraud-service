@@ -9,7 +9,19 @@ permissions:
   contents: read
   packages: write
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --frozen --python 3.13
+      - run: uv run ruff format --check src/ bin/ tests/ migrations/
+      - run: uv run ruff check src/ bin/ tests/ migrations/
+
   test:
+    needs: lint
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -31,8 +43,6 @@ jobs:
         with:
           python-version: "3.13"
       - run: uv sync --frozen --python 3.13
-      - run: uv run ruff check src/ bin/ tests/ migrations/
-      - run: uv run ruff format --check src/ bin/ tests/ migrations/
       - run: uv run alembic upgrade head
       - run: uv run alembic check
       - run: uv run pytest tests/ -q
